@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Glassmorphism Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <!-- Decorative background layers (hidden from assistive tech) -->
+    <div class="bg" aria-hidden="true">
+      <div class="blob blob--1"></div>
+      <div class="blob blob--2"></div>
+      <div class="blob blob--3"></div>
+      <div class="particles" id="particles"></div>
+    </div>
+
+    <!-- Login card -->
+    <section class="card" aria-labelledby="login-title">
+      <header class="card__header">
+        <div class="logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C7.58 2 4 5.58 4 10v6c0 4.42 3.58 8 8 8s8-3.58 8-8v-6c0-4.42-3.58-8-8-8Z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8"/>
+            <path d="M8.6 12.3c1.2-1.2 3-1.2 4.2 0l2.6 2.6" stroke="rgba(0,194,255,0.95)" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M8.8 8.8h.01" stroke="rgba(127,90,240,1)" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div class="titles">
+          <h1 class="card__title" id="login-title">Welcome Back</h1>
+          <p class="card__subtitle">Sign in to continue</p>
+        </div>
+      </header>
+
+      <form class="form" id="login-form" novalidate>
+        <div class="field">
+          <label class="field__label" for="email">Email</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 6h16v12H4V6Z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="m4 7 8 6 8-6" stroke="rgba(0,194,255,0.95)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              inputmode="email"
+              autocomplete="username"
+              placeholder="Email"
+              aria-describedby="email-error"
+              aria-invalid="false"
+              required
+            />
+          </div>
+          <p class="error" id="email-error" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <div class="input-wrap">
+            <span class="input-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 11V8a5 5 0 0 1 10 0v3" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M6 11h12v10H6V11Z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8" stroke-linejoin="round"/>
+                <path d="M12 16v2" stroke="rgba(0,194,255,0.95)" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </span>
+
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Password"
+              aria-describedby="password-error"
+              aria-invalid="false"
+              required
+              minlength="8"
+            />
+
+            <button
+              type="button"
+              class="toggle"
+              id="toggle-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <span class="toggle__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M2.5 12s3.5-7 9.5-7 9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" stroke="rgba(255,255,255,0.85)" stroke-width="1.8"/>
+                  <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="rgba(0,194,255,0.95)" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <span class="toggle__text">Show</span>
+            </button>
+          </div>
+          <p class="error" id="password-error" role="alert" aria-live="polite"></p>
+        </div>
+
+        <div class="row">
+          <label class="check" for="remember">
+            <input type="checkbox" id="remember" name="remember" />
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__text">Remember me</span>
+          </label>
+
+          <a class="link" href="#" id="forgot-password">Forgot Password?</a>
+        </div>
+
+        <button class="btn" id="login-button" type="submit">
+          <span class="btn__shine" aria-hidden="true"></span>
+          <span class="btn__content">
+            <span>Login</span>
+          </span>
+          <span class="btn__spinner" aria-hidden="true"></span>
+        </button>
+
+        <div class="divider" role="separator" aria-label="Or continue with">
+          <span class="divider__line"></span>
+          <span class="divider__text">OR Continue With</span>
+          <span class="divider__line"></span>
+        </div>
+
+        <div class="socials" role="group" aria-label="Social login">
+          <button class="social" type="button" data-provider="google" aria-label="Continue with Google">
+            <span class="social__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M21.6 12.3c0-.7-.1-1.2-.2-1.8H12v3.4h5.3c-.2 1-.8 1.9-1.7 2.5v2.2h2.8c1.6-1.5 2.2-3.7 2.2-6.3Z" fill="rgba(255,255,255,0.95)"/>
+                <path d="M12 22c2.3 0 4.2-.8 5.6-2.1l-2.8-2.2c-.8.5-1.8.9-2.8.9-2.1 0-3.8-1.4-4.4-3.3H4.7v2.3C6.1 20.4 8.8 22 12 22Z" fill="rgba(0,194,255,0.95)"/>
+                <path d="M7.6 13.3c-.2-.6-.3-1.2-.3-1.9s.1-1.3.3-1.9V7.2H4.7C4 8.5 3.6 10 3.6 11.4s.4 2.9 1.1 4.2l2.9-2.3Z" fill="rgba(127,90,240,1)"/>
+                <path d="M12 5.8c1.3 0 2.4.4 3.3 1.3l2.4-2.4C16.2 3.3 14.3 2.5 12 2.5 8.8 2.5 6.1 4.1 4.7 6.8l2.9 2.3C8.2 7.2 9.9 5.8 12 5.8Z" fill="rgba(44,182,125,1)"/>
+              </svg>
+            </span>
+            <span class="social__text">Google</span>
+          </button>
+
+          <button class="social" type="button" data-provider="github" aria-label="Continue with GitHub">
+            <span class="social__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.2c-5.5 0-10 4.6-10 10.2 0 4.5 2.9 8.2 6.9 9.5.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.2 3 .9.1-.7.4-1.2.7-1.5-2.2-.3-4.5-1.1-4.5-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.1 9.1 0 0 1 4.8 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.3 4.7-4.5 5 .4.4.8 1.1.8 2.2v3.2c0 .3.2.6.7.5 4-1.3 6.9-5 6.9-9.5 0-5.6-4.5-10.2-10-10.2Z" fill="rgba(255,255,255,0.95)"/>
+              </svg>
+            </span>
+            <span class="social__text">GitHub</span>
+          </button>
+
+          <button class="social" type="button" data-provider="microsoft" aria-label="Continue with Microsoft">
+            <span class="social__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2.8 2.8h8.6v8.6H2.8V2.8Zm10.8 0H22.2v8.6h-8.6V2.8ZM2.8 13.2h8.6v8.6H2.8v-8.6Zm10.8 0H22.2v8.6h-8.6v-8.6Z" fill="rgba(255,255,255,0.95)"/>
+                <path d="M2.8 2.8h8.6v8.6H2.8V2.8Zm10.8 0H22.2v8.6h-8.6V2.8Z" fill="rgba(0,194,255,0.95)" opacity="0.9"/>
+              </svg>
+            </span>
+            <span class="social__text">Microsoft</span>
+          </button>
+        </div>
+
+        <p class="footer" id="auth-footer">
+          Don’t have an account? 
+          <button type="button" class="link-btn" id="create-account">Create Account</button>
+        </p>
+
+        <div class="form-status" aria-live="polite" aria-atomic="true" id="form-status"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
